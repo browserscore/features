@@ -4,46 +4,45 @@ export default {
 	link: 'css-grid-3',
 	status: 'experimental',
 	properties: {
-		grid: {
-			link: '#masonry-layout',
+		display: {
+			link: '#grid-lanes-display',
+			tests: ['grid-lanes', 'inline-grid-lanes'],
+		},
+		'flow-tolerance': {
+			link: '#propdef-flow-tolerance',
+			tests: ['normal', '0', '0px', '10px', '10%', 'infinite'],
+		},
+		'item-direction': {
+			link: '#item-flow-axis',
+			tests: ['auto', 'row', 'column', 'row-reverse', 'column-reverse'],
+		},
+		'item-wrap': {
+			link: '#item-cross-axis',
 			tests: [
-				'masonry / masonry',
-				'masonry / repeat(4, 2ch)',
-				'repeat(4, 2ch) / masonry',
-				'masonry / repeat(auto-fit, minmax(25ch, 1fr))',
-				'repeat(auto-fit, minmax(25ch, 1fr)) / masonry',
-			],
-		},
-		'grid-template-columns': {
-			link: '#masonry-layout',
-			tests: ['masonry', 'repeat(auto-fit, minmax(25ch, 1fr))'],
-		},
-		'grid-template-rows': {
-			link: '#masonry-layout',
-			tests: ['masonry ', 'repeat(auto-fit, minmax(25ch, 1fr))'],
-		},
-		'masonry-auto-flow': {
-			link: '#masonry-auto-flow',
-			tests: [
-				'pack',
-				'next',
-				'definite-first',
-				'ordered',
-				'pack definite-first',
-				'pack ordered',
-				'next definite-first',
-				'next ordered',
-				'ordered pack',
-			],
-		},
-		'fit-tolerance': {
-			link: '#propdef-fit-tolerance',
-			tests: [
+				'auto',
+				'nowrap',
+				'wrap',
 				'normal',
-				'0',
-				'10px',
-				'10%',
-				'infinite',
+				'reverse',
+				'wrap-reverse',
+				'wrap normal',
+				'wrap reverse',
+			],
+		},
+		'item-pack': {
+			link: '#item-pack',
+			tests: ['normal', 'dense', 'balance', 'dense balance'],
+		},
+		'item-flow': {
+			link: '#item-flow-shorthand',
+			tests: [
+				'row',
+				'column',
+				'row wrap',
+				'column nowrap',
+				'row wrap dense',
+				'column wrap balance',
+				'row wrap dense 10px',
 			],
 		},
 	},
