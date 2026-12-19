@@ -8,10 +8,6 @@ export default {
 			link: '#indeterminate',
 			tests: ':indeterminate',
 		},
-		':blank': {
-			link: '#blank',
-			tests: ':blank',
-		},
 		':placeholder-shown': {
 			link: '#placeholder',
 			tests: ':placeholder-shown',
@@ -19,6 +15,14 @@ export default {
 		':default': {
 			link: '#the-default-pseudo',
 			tests: ':default',
+		},
+		':checked': {
+			link: '#checked',
+			tests: ':checked',
+		},
+		':unchecked': {
+			link: '#checked',
+			tests: [':unchecked'],
 		},
 		':valid': {
 			link: '#validity-pseudos',
@@ -35,10 +39,6 @@ export default {
 		':out-of-range': {
 			link: '#range-pseudos',
 			tests: ':out-of-range',
-		},
-		':user-invalid': {
-			link: '#user-invalid-pseudo',
-			tests: ':user-invalid',
 		},
 		':required': {
 			link: '#opt-pseudos',
@@ -76,21 +76,13 @@ export default {
 			link: '#the-focus-within-pseudo',
 			tests: ':focus-within',
 		},
-		':current': {
-			link: '#the-current-pseudo',
-			tests: ':current',
+		':open': {
+			link: '#open-state',
+			tests: ':open',
 		},
-		':current()': {
-			link: '#the-current-pseudo',
-			tests: ':current(p, li, dt, dd)',
-		},
-		':past': {
-			link: '#the-past-pseudo',
-			tests: ':past',
-		},
-		':future': {
-			link: '#the-future-pseudo',
-			tests: ':future',
+		':popover-open': {
+			link: '#popover-state',
+			tests: ':popover-open',
 		},
 		':playing': {
 			link: '#selectordef-playing',
@@ -140,13 +132,9 @@ export default {
 			link: '#the-any-link-pseudo',
 			tests: ':any-link',
 		},
-		':local-link': {
-			link: '#the-local-link-pseudo',
-			tests: ':local-link',
-		},
-		':target-within': {
-			link: '#the-target-within-pseudo',
-			tests: ':target-within',
+		':dir()': {
+			link: '#the-dir-pseudo',
+			tests: [':dir(ltr)', ':dir(rtl)'],
 		},
 		':lang()': {
 			link: '#the-lang-pseudo',
@@ -179,50 +167,13 @@ export default {
 		},
 		':nth-child()': {
 			link: '#the-nth-child-pseudo',
-			tests: [':nth-child(-n+3 of li.important)', ':nth-child(even of :not([hidden])'],
+			tests: [':nth-child(-n+3 of li.important)', ':nth-child(even of :not([hidden]))'],
 		},
 		':nth-last-child()': {
 			link: '#the-nth-last-child-pseudo',
-			tests: [':nth-last-child(-n+3 of li.important)', ':nth-last-child(even of :not([hidden])'],
-		},
-		'||': {
-			link: '#the-column-combinator',
-			tests: 'foo || bar',
-		},
-		':nth-col()': {
-			link: '#the-nth-col-pseudo',
 			tests: [
-				':nth-col(even)',
-				':nth-col(odd)',
-				':nth-col(n)',
-				':nth-col(-n)',
-				':nth-col(0n)',
-				':nth-col(1)',
-				':nth-col(-1)',
-				':nth-col(0)',
-				':nth-col(n+1)',
-				':nth-col(3n+1)',
-				':nth-col(3n + 1)',
-				':nth-col(-n+1)',
-				':nth-col(3n-1)',
-			],
-		},
-		':nth-last-col()': {
-			link: '#the-nth-last-col-pseudo',
-			tests: [
-				':nth-last-col(even)',
-				':nth-last-col(odd)',
-				':nth-last-col(n)',
-				':nth-last-col(-n)',
-				':nth-last-col(0n)',
-				':nth-last-col(1)',
-				':nth-last-col(-1)',
-				':nth-last-col(0)',
-				':nth-last-col(n+1)',
-				':nth-last-col(3n+1)',
-				':nth-last-col(3n + 1)',
-				':nth-last-col(-n+1)',
-				':nth-last-col(3n-1)',
+				':nth-last-child(-n+3 of li.important)',
+				':nth-last-child(even of :not([hidden]))',
 			],
 		},
 		'[att^=val i]': {
@@ -254,10 +205,6 @@ export default {
 			link: '#attribute-case',
 			mdn: 'Attribute_selectors',
 			tests: ['[att$=val s]', '[att$="val" s]', '[att$=val S]', '[att$="val" S]'],
-		},
-		':unchecked': {
-			link: '#unchecked-pseudo',
-			tests: [':unchecked'],
 		},
 	},
 };
